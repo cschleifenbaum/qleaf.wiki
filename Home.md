@@ -46,7 +46,7 @@ The relays need to be connected the following way:
 * GPIO4 when high -> connecting CHAdeMO proximity (pin7) and GND (simulating CHAdeMO plug inserted)
 * GPIO14 when high -> connecting CHAdeMO d2 (pin10) and CHAdeMO enable (pin4)
 
-When splicing into the CHAdeMO connectors you can follow the wires behind the CHAdeMO connector to find a suitable spot. It is advised to first test with just putting the open cable ends into the CHAdeMO port before starting cutting into the wires. Use the `fakechademo.sh` script to test.
+When splicing into the CHAdeMO connectors you can follow the wires behind the CHAdeMO connector to find a suitable spot. It is advised to first test with just putting the open cable ends into the CHAdeMO port before starting cutting into the wires. Use the [`fakechademo.sh`](#the-fakechademosh-script) script to test.
 
 ****NOTE** When the CHAdeMO simulation is running the HV connectors inside of the CHAdeMO port are live!**
 
@@ -56,7 +56,7 @@ If you want the CCS inlet as a separate inlet, you're fine. If you want to repla
 **Note**: If you have a type 1 vehicle and are replacing it with a CCS2 inlet, you will only need a new charging cable (obviously...) but you can only use cables coded for 32 or 63A! So if you want to change the contact in your existing cable (granny...) you need to put in a 220 Ohm resistor. 680 Ohm will not work and will make the on board charger believe you're pressing the button on the type 1 cable. Additionally, you can charge with an unlocked type 2 connector and pull out the cable while charging. That's bad for the connector. Don't do this. A solution for this is welcome!
 
 ## The `fakechademo.sh` script
-The `fakechademo.sh` script can be used to test the CHAdeMO simulation working properly. It will close the relays in the right order and will open them again when you press `Ctrl+C`.
+The `fakechademo.sh` script in the main directory can be used to test the CHAdeMO simulation working properly. It will close the relays in the right order and will open them again when you press `Ctrl+C`.
 
 This will only work if you change the `qleaf` code slightly:
 * In `chargingrelaycontroller.cpp`, add a `return` right before the `bool fakeChademo = ...` line.
