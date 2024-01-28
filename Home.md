@@ -48,7 +48,7 @@ The relays need to be connected the following way:
 
 When splicing into the CHAdeMO connectors you can follow the wires behind the CHAdeMO connector to find a suitable spot. It is advised to first test with just putting the open cable ends into the CHAdeMO port before starting cutting into the wires. Use the [`fakechademo.sh`](#the-fakechademosh-script) script to test.
 
-****NOTE** When the CHAdeMO simulation is running the HV connectors inside of the CHAdeMO port are live!**
+****WARNING** When the CHAdeMO simulation is running the HV connectors inside of the CHAdeMO port are live!**
 
 If you want the CCS inlet as a separate inlet, you're fine. If you want to replace your existing type1/2 inlet with the CCS inlet, you even need these:
 * GPIO15 when high -> connecting PP, CP and charge lock actuator wires (both) to LIM, when low to the existing onboard charger.
@@ -63,4 +63,5 @@ This will only work if you change the `qleaf` code slightly:
 * In `leafchademoport.cpp`, comment out the first two lines of the method `LeafChademoport::prepareAndSendFrame()`
 
 Compile and restart the `qleaf` software and starting the `fakechademo.sh` script should result in your Leaf thinking it is being fast-charged. 
-**Note: The CHAdeMO HV pins will be live!**
+
+**WARNING: The CHAdeMO HV pins will be live!**
