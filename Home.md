@@ -65,3 +65,6 @@ This will only work if you change the `qleaf` code slightly:
 Compile and restart the `qleaf` software and starting the `fakechademo.sh` script should result in your Leaf thinking it is being fast-charged. 
 
 **WARNING: The CHAdeMO HV pins will be live!**
+
+# Energy consumption
+The Raspberry Pi running all the time will deplete your battery on the (not so) long run if left on with the car turned off. It should be switched off when not needed. I use [this OVMS script](https://github.com/cschleifenbaum/ovms-scripts/blob/main/store/scripts/lim_control.js) to turn it on and off via a relay controlled by OVMS. Use an overlay filesystem to not hurt the Raspberry Pi's file system when just turned off instead of being properly shut down.
