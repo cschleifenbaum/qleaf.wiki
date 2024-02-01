@@ -17,14 +17,14 @@ This code is intended to run on a Raspberry Pi running the default Raspbian. It 
 ## Getting the code
 In your home directory, do:
 
-``
+```
 git clone git@github.com:cschleifenbaum/qleaf.git
 cd qleaf
 git submodule update --init
-``
+```
 
 ## Compiling
-``
+```
 cd nymea-gpio
 qmake
 make
@@ -32,7 +32,7 @@ make install
 cd ..
 qmake
 make
-``
+```
 
 Now you should have a `qleaf` binary file. Starting it will scan for CAN busses and search for devices.
 
